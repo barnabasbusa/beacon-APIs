@@ -31,7 +31,10 @@ post:
               type: array
               uniqueItems: true
               description: |
-                An array of values, with each value either a hex encoded public key (any bytes48 with 0x prefix, or any bytes32 XMSS public key from the PQ fork onwards) or a builder index.
+                An array of values, with each value either a hex encoded public key or a builder index.
+
+                A public key is any bytes48 with 0x prefix. From the PQ fork onwards, it may also be any bytes32 XMSS public key with 0x prefix.
+                Builder public keys are 32-byte XMSS keys from the PQ fork onwards, so a bytes48 value then matches no builder.
 
                 If the supplied list is empty (i.e. the value is `[]`) or the property is omitted then all builders will be returned.
               items:
